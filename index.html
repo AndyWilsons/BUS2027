@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สายรถรับ-ส่งพนักงาน - Benchmark Electronics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue-900: #0f2f6b;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-50: #eff6ff;
+      --blue-200: #bfdbfe;
+      --van-bg: #fef9c3;
+      --van-border: #eab308;
+      --van-text: #713f12;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --mark: #fef08a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Thai', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding-bottom: 84px;
+    }
+
+    /* แบนเนอร์หัวข้อโทนน้ำเงิน-ขาว */
+    .hero {
+      background: linear-gradient(135deg, var(--blue-900), var(--blue-600));
+      color: #fff;
+      padding: 24px 16px 28px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(15, 47, 107, 0.18);
+    }
+
+    .hero-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .hero-sub {
+      margin: 4px 0 12px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #dbeafe;
+    }
+
+    /* แถบค้นหาและปุ่มลัดแบบ Sticky */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(241, 245, 249, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .sticky-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 11px 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .clear-btn {
+      padding: 0 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .clear-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .category-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      border: 1px solid var(--blue-200);
+      background: #fff;
+      color: var(--blue-900);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn.active {
+      background: var(--blue-900);
+      color: #fff;
+      border-color: var(--blue-900);
+    }
+
+    .nav-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quick-nav {
+      flex: 1;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 4px;
+      scrollbar-width: none;
+      scroll-behavior: smooth;
+      cursor: grab;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .quick-nav.dragging {
+      cursor: grabbing;
+      scroll-behavior: auto;
+      user-select: none;
+    }
+
+    .quick-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scroll-arrow {
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--blue-200);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--blue-700);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .scroll-arrow:hover {
+      background: var(--blue-700);
+      color: #fff;
+      border-color: var(--blue-700);
+    }
+
+    .scroll-arrow:disabled {
+      opacity: 0.35;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .nav-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--blue-200);
+      background: #fff;
+      color: var(--blue-700);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn.van-nav {
+      border-color: var(--van-border);
+      color: var(--van-text);
+      background: #fffbeb;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: var(--blue-700);
+      color: #fff;
+      border-color: var(--blue-700);
+    }
+
+    .nav-btn.van-nav:hover,
+    .nav-btn.van-nav.active {
+      background: #ca8a04;
+      color: #fff;
+      border-color: #ca8a04;
+    }
+
+    /* เนื้อหาหลัก */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px 16px 0;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .section-heading {
+      margin: 20px 0 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--blue-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-heading.van-heading {
+      color: var(--van-text);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      border: 2px solid var(--border);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      scroll-margin-top: 158px;
+    }
+
+    .card.matched-first {
+      border-color: var(--blue-600);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.18);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .type-pill {
+      flex: 0 0 auto;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--blue-50);
+      color: var(--blue-700);
+      border: 1px solid var(--blue-200);
+    }
+
+    .type-pill.van {
+      background: var(--van-bg);
+      color: var(--van-text);
+      border-color: var(--van-border);
+    }
+
+    .route-badge {
+      flex: 0 0 auto;
+      background: var(--blue-50);
+      color: var(--blue-900);
+      border: 1px solid var(--blue-200);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .route-title {
+      flex: 1;
+      min-width: 140px;
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blue-900);
+    }
+
+    .stop-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .img-wrap {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+    }
+
+    .img-wrap img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .img-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 8px 10px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+    }
+
+    .stops-section {
+      margin-top: 10px;
+    }
+
+    .toggle-stops-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--blue-50);
+      color: var(--blue-900);
+      border: 1px solid var(--blue-200);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-stops-btn:hover {
+      background: #dbeafe;
+    }
+
+    .stops-panel {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .stops-panel.open {
+      display: block;
+    }
+
+    .stops-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stop-chip {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-size: 0.86rem;
+      padding: 5px 9px;
+      border-radius: 8px;
+      line-height: 1.4;
+    }
+
+    .stop-chip.hit {
+      border-color: #eab308;
+      background: #fefce8;
+      font-weight: 600;
+    }
+
+    mark {
+      background: var(--mark);
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .empty {
+      display: none;
+      background: #fff;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* ปุ่มกลับขึ้นบนสุด */
+    .back-to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 40;
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 999px;
+      background: var(--blue-700);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.35);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back-to-top.show {
+      display: flex;
+    }
+
+    /* หน้าต่างขยายรูปเต็มจอ */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.94);
+      padding: 16px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-top {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      gap: 12px;
+    }
+
+    .lightbox-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .lightbox-close {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Benchmark Electronics</h1>
+      <p class="hero-sub">สายรถรับ-ส่งพนักงาน</p>
+      <p class="hero-sub">Benchmark Ayutthaya</p>
+    </div>
+  </header>
+
+  <div class="sticky-bar" id="stickyBar">
+    <div class="sticky-inner">
+      <div class="search-row">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="🔍 พิมพ์ชื่อสายรถ รถตู้ หรือจุดจอด เช่น คลอง 4, ไชโย..."
+        >
+        <button type="button" id="clearBtn" class="clear-btn">ล้าง</button>
+      </div>
+      <div class="category-row" id="categoryRow">
+        <button type="button" class="cat-btn active" data-cat="ALL">ทั้งหมด (23)</button>
+        <button type="button" class="cat-btn" data-cat="BUS">รถบัส (19)</button>
+        <button type="button" class="cat-btn" data-cat="VAN">รถตู้เสริม (4)</button>
+      </div>
+      <div class="nav-wrap">
+        <button type="button" class="scroll-arrow" id="navPrev" aria-label="เลื่อนสายรถไปทางซ้าย">‹</button>
+        <div class="quick-nav" id="quickNav"></div>
+        <button type="button" class="scroll-arrow" id="navNext" aria-label="เลื่อนสายรถไปทางขวา">›</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="status-row">
+      <span id="resultCount">แสดงทั้งหมด 23 สาย (รถบัส 19 · รถตู้ 4)</span>
+      <span>แตะที่รูปเพื่อขยายเต็มจอ</span>
+    </div>
+
+    <div id="routesContainer"></div>
+
+    <div class="empty" id="emptyState">
+      ไม่พบสายรถหรือจุดจอดที่ตรงกับคำค้นหา
+    </div>
+  </main>
+
+  <button type="button" id="backToTop" class="back-to-top" title="กลับขึ้นบนสุด" aria-label="กลับขึ้นบนสุด">
+    ↑
+  </button>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-top">
+      <span class="lightbox-title" id="lightboxTitle"></span>
+      <button type="button" class="lightbox-close" id="lightboxClose">ปิด ✕</button>
+    </div>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script>
+    const routesData = [
+      {
+        id: "route-1",
+        type: "BUS",
+        code: "สาย 1 บางไทร",
+        area: "บางไทร",
+        image: "Route1.PNG",
+        stops: [
+          "1. ซอยเจริญสุข", "2. ศูนย์ศิลปชีพบางไทร และ ร้านปะยาง", "3. โกดังบางไทร", "4. หอส้ม", "5. วัดเชิงเลน",
+          "6. ร้านอาหารใบทรัพย์", "7. วัดบางเคียน", "8. โรงเรียนบางกระสั้น (ปากทางคลองเปรมฯ)", "9. หมู่บ้านบางปะอินธานี",
+          "10. โรงพยาบาลบางปะอิน", "11. บ.ช.ส. ตลาดเอกเซ็นเตอร์ (ตลาดเอกเซ็นเตอร์)", "12. ข้ามทางรถไฟ", "13. ธ.ก.ส. เก่า",
+          "14. หน้า นิคมบางปะอิน", "15. ม. ภูมิศิริ ใกล้นิคมบางปะอิน", "16. ปั๊มเซลล์", "17. ซอยน้ำทิพย์", "18. คลองพุทธา",
+          "19. นครทองอพาร์ตเมนต์", "20. หน้าอินโด", "21. สะพานลอยหลังโลตัสบางปะอิน", "22. ปั๊ม ปตท. แยกบางปะอิน",
+          "23. โรงพยาบาลการุณเวช 2", "24. คลองจิก", "25. หมู่บ้านวารุณี", "26. หอพักแคนนอน"
+        ]
+      },
+      {
+        id: "route-2",
+        type: "BUS",
+        code: "สาย 2 โพธิ์ทอง",
+        area: "โพธิ์ทอง",
+        image: "Route2.PNG",
+        stops: [
+          "1. ตลาดโพธิ์ทอง", "2. ปั๊ม PT, ปั๊มบางจาก", "3. คลองกระท่อ", "4. คลองตาแม้น", "5. ค่ายลูกเสือจังหวัดอ่างทอง",
+          "6. โรงเรียนสตรีอ่างทอง", "8. แยกปลาใหญ่", "9. หมอประเจิด", "10. หมู่บ้านเปี่ยมสุข 2", "11. หน้าโรงพยาบาลอ่างทอง",
+          "12. ก่อนขึ้นสะพานข้ามถนนสายเอเชีย", "13. หน้า โรงเรียนอ่างทองปัทมโรจน์", "14. วัดธรรมรส", "15. สะพานลอยด่านหันสัง",
+          "16. ซอยวัดไก่ (ทางเข้าสภอ. มหาราช)", "17. วัดบ้านแจ้ง", "18. สะพานลอยหน้า โรงเรียนบางปะหัน, วัดค่ายบางปะหัน",
+          "19. หน้า โรงพยาบาลบางปะหัน, ใกล้วัดค่าย (บางปะหัน)", "20. เกาะพงษ์เพชร", "21. ศาลาด่านบางปะหัน, นครหลวง",
+          "22. วัดสะแก", "23. ตรงข้ามโรงแรมไทยไทพาเลซ", "24. แยกอยุธยา"
+        ]
+      },
+      {
+        id: "route-3",
+        type: "BUS",
+        code: "สาย 3 อยุธยา",
+        area: "อยุธยา",
+        image: "Route3.PNG",
+        stops: [
+          "1. หลัง ว.ค", "2. หน้า โรงพยาบาลอยุธยา", "3. หน้าวัดพระเมรุ (เทคนิค)", "4. แยกวัดราช", "5. หัวรอ (ตรงโค้ง)",
+          "6. ตลาดหัวรอ", "7. ตลาดเจ้าพรหม (หน้า ธ. ไทยพาณิชย์)", "8. แยกบัวหวาน", "9. คลองมะขามเรียง (ซ.องค์การโทรศัพท์)",
+          "10. ขนส่งเก่า (สะพานปรีดีฯ)", "11. แขวงอยุธยา", "12. ซอยกระมัง", "13. เจดีย์วัดสามปลื้ม", "14. เคหะอยุธยา",
+          "15. แยกวัดพระญาติ", "16. ซอยเบล", "17. ซ. น้องแดง, หน้า ธ. กสิกรไทย", "18. รพ. ราชธานี",
+          "19. วัดสุทธิ (หน้า Big C อยุธยา)", "20. สะพานคลองโพธิ์", "21. วัดสุคันธาราม (ม. พงษ์ทอง)"
+        ]
+      },
+      {
+        id: "route-4",
+        type: "BUS",
+        code: "สาย 4 นวนคร พระอินทร์ นครชัย ไวท์เฮ้าท์ ประทานพร",
+        area: "นวนคร พระอินทร์ นครชัย ไวท์เฮ้าท์ ประทานพร",
+        image: "Route4.PNG",
+        stops: [
+          "1. หน้าเมือง", "2. สะพานลอยแมนฮัสตัน", "3. หน้าแขวง (วัดคุณหญิงส้มจีน)",
+          "4. สถาบันราชภัฏ", "5. ธนาคารกรุงศรี (พระอินทร์) จุดใหม่", "6. หมู่บ้านรณชัย 8",
+          "1. เบเต็กเส็ง", "2. ห้างบิ๊กคิงเก่า",
+          "1. หน้าธนาคารกรุงศรี (ประตูน้ำพระอินทร์)", "2. หมู่บ้านศรีทอง (เลยพระอินทร์ 300 เมตร)",
+          "1. สะพานลอย โรงงานเค", "2. นครชัย",
+          "1. หมู่บ้านไวท์เฮ้าส์", "2. ซอยคุณพระ (ปั๊มเอสโซ่ใหญ่ที่สุดในโลก)",
+          "1. ประทานพร", "2. กอล์ฟแมมชั่น"
+        ]
+      },
+      {
+        id: "route-5",
+        type: "BUS",
+        code: "สาย 5 สวนจตุจักร ลาดพร้าว",
+        area: "สวนจตุจักร ลาดพร้าว",
+        image: "Route5.PNG",
+        stops: [
+          "1. หน้า ปตท.", "2. วัดเสมียนนารี", "3. โรงเรียนพลตำรวจ",
+          "4. แยกเกษตร", "5. เคหะทุ่งสองห้อง (เจ๊เล้ง)", "6. ตลาดใหม่ดอนเมือง",
+          "7. สนามบินดอนเมือง", "8. ป้ายทางเข้า สน.ดอนเมือง อาคารฝ่ายช่าง",
+          "9. สน.ดอนเมือง", "10. วัดประยูร", "11. ซอยวิเชียร",
+          "1. ราบ 11 (ช่องทาง 1) กองการภาพ", "2. หน้าวัดพระศรีฯ", "3. โลตัสบางเขน",
+          "4. ซอยสายหยุด", "5. หน้า ธ.กรุงไทย สะพานใหม่", "6. Big C สะพานใหม่",
+          "7. ตลาดไทยณรงค์ (ร้านทองเซ่งเฮงหลี)", "8. ตลาดยิ่งเจริญ (สะพานใหม่)",
+          "9. รร.ฤทธิยะ", "10. ซอยแอนแน็กซ์"
+        ]
+      },
+      {
+        id: "route-6",
+        type: "BUS",
+        code: "สาย 6 ธัญญบุรี คลอง 11",
+        area: "ธัญญบุรี คลอง 11",
+        image: "Route6.PNG",
+        stops: [
+          "1. วัดสระบัว", "2. ปากคลอง11", "3. ระหว่างคลอง ม.เอื้ออาทร คลอง 9 - 10", "4. ม. ปิยทรัพย์",
+          "5. คลอง 8 (ม.ธัญญพร, ม. พฤกษา 2, ปั๊มบางจาก)", "6. ม.นฤมลวิลล่า คลอง9-10",
+          "7. คลอง 7 (ม.แก้วขวัญ, ม. พรธิสาร 5)", "8. คลอง7 ม. ธาราดลบุรี", "9. คลอง8 เซเว่นพฤกษา1",
+          "10. คลอง 5 ม. พรพิมาน", "12. คลอง 4 (ม.ฟ้ารังสิต, ม. แพรมาพร)", "13. ม.เจริญลาภ",
+          "14. ม. อยู่เจริญ, ม. สถาพร", "15. ม. สินทรัพย์ คลอง 4",
+          "16. ธัญบุรีคลอง2 (ม.สีวลี,ม.ธารารินทร์, ม.ฟ้าลากูร)", "17. ม. ซมฟ้า", "18. คลอง1 สะพานแดง", "19. เสนาวิลล่า"
+        ]
+      },
+      {
+        id: "route-7",
+        type: "BUS",
+        code: "สาย 7 ลำลูกกา",
+        area: "ลำลูกกา",
+        image: "Route7.PNG",
+        stops: [
+          "1. หน้าอำเภอลำลูกกา", "2. ปณ.ลำลูกกา", "3. คลอง 4 (ทางลัดไปซอยวัชรพล)", "4. ม. แคทลียา ลำลูกกา",
+          "5. ม. ฉัตรณรงค์ ลำลูกกา คลอง 3", "6. ม. ลัลลี่วิลล์", "7. หมู่บ้านเอื้ออาทรคลอง4", "8. หน้าธนาคารธนชาติ",
+          "9. วัดสายไหม (ม.เปียนนท์)", "10. ม. แหวนยอด", "11. ซอยดอนอินทร์", "12. ม. แอร์วิลล่า",
+          "13. ซอยพระสิทธิ์", "14. เจ. คอมเพล็กซ์ (คลอง 2)", "15. สภต. คูคต (BTS คูคต)", "16. ศูนย์ดับเพลิงคูคต",
+          "17. ตลาดซัซวาลย์", "18. ซ. ท. อ. ส 9", "19. แมคโคร แพทย์รังสิต"
+        ]
+      },
+      {
+        id: "route-8",
+        type: "BUS",
+        code: "สาย 8 ปทุมธานี",
+        area: "ปทุมธานี",
+        image: "Route8.PNG",
+        stops: [
+          "1. วัดบางนางบุญ", "2. วัดไพร่ฟ้า", "3. ม. ปทุมวิลเลจ", "4. หน้าศาลากลางใหม่",
+          "5. สี่แยกร้อยศพ (เลี้ยวขวาจอดศาลา)", "6. เทคนิคปทุม", "7. ตลาดพูนทรัพย์", "8. หน้าวัดบางพูน",
+          "9. รังสิต ซิตี้ (แฟลตปลาทอง, ม.สินธร)", "10. ซอยสุขี 2", "11. ซอยสุขิ 1", "12. ชุมสายโทรศัพท์บางพูน",
+          "13. คลองเปรมประชา", "14. ม.รัตนโกสินทร์ 200 ปี", "15. รพ.ปทุมเวช"
+        ]
+      },
+      {
+        id: "route-9",
+        type: "BUS",
+        code: "สาย 9 ธัญญบุรี คลอง 4",
+        area: "ธัญญบุรี คลอง 4",
+        image: "Route9.PNG",
+        stops: [
+          "1. รุ่งเรืองเฮ้าส์", "2. ม. อยู่เจริญ 2", "3. ม. อยู่เจริญ 4", "4. ม.อยู่เจริญ 5",
+          "5. หมู่บ้านวรางกูร คลอง4", "6. ม. อยู่เจริญ 3", "7. ม. สราญธร", "8. ม.รื่นฤดี", "9. ม.อยู่เจริญ 1",
+          "10. หน้าร้านอาหารบ่อเงิน", "11. ม. ซื่อตรง รังสิต คลอง 3", "12. ซ. สะอาด", "13. ม. อยู่เจริญ โครงการ 1",
+          "14. ม. มัณฑณา คลอง 2", "15. สะพานเหลือง", "16. ซอยดี , ช้างทองคอนโด", "17. หน้าธนาคารกรุงศรีฯ คลอง2",
+          "18. สะพานฟ้า"
+        ]
+      },
+      {
+        id: "route-10",
+        type: "BUS",
+        code: "สาย 10 ฟิวเจอร์ ธัญบุรี คลอง 11",
+        area: "ฟิวเจอร์ ธัญบุรี คลอง 11",
+        image: "Route10.png",
+        stops: [
+          "1. ซอยเทพประทาน", "2. ซอยพัฒนาเจริญรุ่ง", "3. ซอยบุญคุ้ม",
+          "4. ซอยหงสกุล", "5. สะพานลอยแก้วนิมิตร", "6. มหาวิทยาลัยกรุงเทพ",
+          "7. ซอยปานรุ่ง", "8. ซอยรัตนะ", "9. รพ. ภัทร-ธนบุรี",
+          "10. บ. ไทยฟีลาเมนท์", "11. ซ. ศิริภาพ", "12. หน้า ม. ธรรมศาสตร์ (รังสิต)",
+          "13. บางขันธ์", "14. สะพานลอยมิตซู", "15. สะพานขาว",
+          "1. วัดสระบัว", "2. ปากคลอง11", "3. ระหว่างคลอง ม.เอื้ออาทร คลอง 9 - 10",
+          "4. ม. ปิยทรัพย์", "5. คลอง 8 (ม.ธัญญพร, ม. พฤกษา 2, ปั๊มบางจาก)",
+          "6. ม.นฤมลวิลล่า คลอง9-10", "7. คลอง 7 (ม.แก้วขวัญ, ม. พรธิสาร 5)",
+          "8. คลอง7 ม. ธาราดลบุรี", "9. คลอง8 เซเว่นพฤกษา1",
+          "10. คลอง 5 ม. พรพิมาน", "12. คลอง 4 (ม.ฟ้ารังสิต, ม. แพรมาพร)",
+          "13. ม.เจริญลาภ", "14. ม. อยู่เจริญ, ม. สถาพร",
+          "15. ม. สินทรัพย์ คลอง 4", "16. ธัญบุรีคลอง2 (ม.สีวลี, ม.ธารารินทร์, ม.ฟ้าลากูร)",
+          "17. ม. ชมฟ้า", "18. คลอง1 สะพานแดง", "19. เสนาวิลล่า"
+        ]
+      },
+      {
+        id: "route-11",
+        type: "BUS",
+        code: "สาย 11 เสนา",
+        area: "เสนา",
+        image: "Route11.png",
+        stops: [
+          "1. หอนาฬิกา อ.เสนา", "2. ศาลาหน้าวัดสามกอ", "3. ซอยช่างนะ", "4. ซ.ช่างนะค้าไม้-ปากทาง",
+          "5. หน้า รพ.ศุภมิตรเสนา", "6. กิ่งเพชรซาวด์", "7. บางยี่โถ", "8. ป้อมตำรวจสีกุก",
+          "9. วัดขวิด", "10. หน้าวัดโพธิ์", "11. วัดจันธ์ธาราม", "12. หน้า อ. บางบาล",
+          "13. ร้านมิตรชายค้าไม้", "14. บ้านครูมอญ", "15. หน้าชลประทานบางบาล",
+          "16. ปั๊มเซลล์ โรงแรมพีอิน หมอนวดมือทอง", "17. หน้าวัดกษัตรา", "18. วัดกษัตราข้ามสะพานแม่น้ำ",
+          "19. สวนสมเด็จ"
+        ]
+      },
+      {
+        id: "route-12",
+        type: "BUS",
+        code: "สาย 12 นวนคร คันที่ 1 (ไทยธานี)",
+        area: "นวนคร คันที่ 1 (ไทยธานี)",
+        image: "Route12.png",
+        stops: [
+          "1. ม.ไทยธานี ซ. 43", "2. ม.ไทยธานี ซ. 39", "3. ม. ไทยธานี 41", "4. ไทยธานี ซ. 29",
+          "5. ม.ไทยธานี ซ. 26", "6. ม. ไทยธานี 21", "7. ม. ไทยธานี 25", "8. ม. ไทยธานี ซ. 24",
+          "9. ม.ไทยธานี 23", "10. ม.ไทยธานี ซ. 11", "11. ไทยธานี ซ. 10", "12. ไทยธานี ซ. 9",
+          "13. ม.ไทยธานี ซ. 16", "14. ม.ไทยธานี ซ. 5", "16. ม. ไทยธานี 14", "17. หอนวธานี",
+          "18. ม. ไทยธานี 18", "19. หน้าบริษัทโรม", "20. นวนครเลคไซด์", "21. นวนครวิลล่า",
+          "22. ตรงข้ามห้าง ABBOOM", "23. รพ.การุณเวช (หลัง ธ. ออมสิน)", "24. ม. ไทยธานี รร. ยิ่งยศ",
+          "25. ห้างเจวินิว นวนคร", "26. หน้าเมือง"
+        ]
+      },
+      {
+        id: "route-13",
+        type: "BUS",
+        code: "สาย 13 นครชัย ไวท์เฮ้าท์ ประทานพร",
+        area: "นครชัย ไวท์เฮ้าท์ ประทานพร",
+        image: "Route13.png",
+        stops: [
+          "1. สะพานลอย โรงงานเค", "2. นครชัย",
+          "1. หมู่บ้านไวท์เฮ้าส์", "2. ซอยคุณพระ (ปั๊มเอสโซ่ใหญ่ที่สุดในโลก)",
+          "1. ประทานพร", "2. กอล์ฟแมนชั่น"
+        ]
+      },
+      {
+        id: "route-14",
+        type: "BUS",
+        code: "สาย 14 บ้านสร้าง",
+        area: "บ้านสร้าง",
+        image: "Route14.png",
+        stops: [
+          "1. ป้อมตำรวจบ้านสร้าง", "2. ตลาดใหม่บ้านสร้าง", "3. ศาลาเขียว อิศราเพลศ (ครัวแม่จำเนียร)",
+          "4. โรงเรียนบ้านสร้าง", "5. บ้านสร้าง ซิตี้", "6. บ้านสร้างแกรนด์", "7. ม. แกรนด์วิลเลจ",
+          "8. เทศบาลบ้านสร้าง", "9. ม. อนานคร", "10. อาป๋าหมูกระทะ", "11. ม. ชนะธานี, แยกนิคมโรจนะ",
+          "12. หน้านิคมโรจนะ (หมู่บ้านนาวดี)", "13. โรจนะประตู A", "14. ปั๊ม ESSO โรจนะ",
+          "15. ม.The City", "16. สบายแมนชั่น", "17. กรีนแมนชั่น", "18. วัดคานหาม",
+          "19. เชิงสะพานต่างระดับอยุธยา", "20. หน้าปั๊ม Q8 ถ. สายเอเชีย", "21. วัดขนอน",
+          "22. สะพานคลองโพธิ์", "23. หัวจระเข้", "24. อู่ไพศาล"
+        ]
+      },
+      {
+        id: "route-15",
+        type: "BUS",
+        code: "สาย 15 วิเศษ",
+        area: "วิเศษ",
+        image: "Route15.png",
+        stops: [
+          "1. แปดแก้ว อ. วิเศษฯ สายเสริม", "2. ปั๊ม ปตท. วัดม่วง", "3. หน้าวัดนก สายเสริม",
+          "4. หน้า ธ.กรุงไทย สาขา อ. วิเศษฯ", "5. หน้า รพ. อ.วิเศษฯ", "6. หน้าวัดลาดเป็ด",
+          "7. โรงสีวิเศษเจริญกิจ", "8. หน้าวัดสนาม (ซอย77)", "9. หน้าโรงสี",
+          "10. หน้าวัดโพธิ์ปล้ำ", "11. ศาลาวัดธรรมนพ", "12. หน้าวัดสี่ร้อย",
+          "13. ป้อมตำรวจบางจัก", "14. ศาลาบางจัก", "16. ปั๊ม ปตท. ผักไห่",
+          "17. ป้อมยามทับน้ำ", "18. ปั๊ม ปตท ป่าโมก (กำนันหงษ์ฟ้า)", "19. หมู่บ้าน ม.3 โรงช้าง",
+          "20. บ้านม้า", "23. แยกบ่อโพง สายเสริม", "24. หน้าการเคหะนครหลวง สายเสริม"
+        ]
+      },
+      {
+        id: "route-16",
+        type: "BUS",
+        code: "สาย 16 วังน้อย",
+        area: "วังน้อย",
+        image: "Route16.png",
+        stops: [
+          "1. หมู่บ้าน เจษฎา 5", "2. หมู่บ้าน เจษฎา 6", "3. หมู่บ้านเจษฎา 7",
+          "4. ม. เจษฎา 8", "5. ม.เดอะพาลาซเซตโต้", "6. ตลาดวังน้อย (ฝั่งตรงข้าม)",
+          "7. บ่อตาโล่ เลี้ยวซ้ายเข้าทางหลวงหมายเลข 309", "8. ซ.สุเหร่า", "9. ม. ทองทัช",
+          "10. ม. ทองภัชร", "11. หมู่บ้านสินสุข 1, 2", "12. ม. วรารักษ์",
+          "13. ม. อุดมทรัพย์", "14. คลอง 4 ขวา", "15. หอพักพระปิ่น",
+          "16. อโยธยาวิลเลท", "17. โรงแรม OT. การเด้นท์", "18. ม.สไมล์",
+          "19. สินธิวาโครงการ 2", "20. ม.สินธิวาโครงการสอง"
+        ]
+      },
+      {
+        id: "route-17",
+        type: "BUS",
+        code: "สาย 17 จามร (เสมาฟ้าคราม)",
+        area: "จามร (เสมาฟ้าคราม)",
+        image: "Route17.png",
+        stops: [
+          "1. ซ. จามร (ข)", "2. ม. เปรมฤทัย", "3. ซ. จามร (ก) ออกถ. รังสิต - องครักษ์ (ธัญบุรี คลอง 2)",
+          "4. ม.ร่มเย็น", "5. ม.ฟ้าคราม", "6. บัญฑิตแมนชั่น", "7. สุภาวัลย์",
+          "8. ม.เอื้ออาทร", "9. ม.ไดมอนด์", "10. ม.ฟ้ากรีนปาร์ค ลำลูกกา",
+          "11. ม.แก้วขวัญ", "12. ตลาดนานา", "13. ชุมชนอยู่เจริญปั๊มบางจาก",
+          "14. ม.บุษรินทร์"
+        ]
+      },
+      {
+        id: "route-18",
+        type: "BUS",
+        code: "สาย 18 ป่าโมก",
+        area: "ป่าโมก",
+        image: "Route18.png",
+        stops: [
+          "1. คาร์วอส ป่าโมก", "2. ตลาดป่าโมกข์", "3. สะพานป่าโมกข์",
+          "4. แยกไฟแดง ป่าโมกข์", "5. หน้าอำเภอป่าโมกข์", "6. วัดพินิจ",
+          "7. คลองบ้านสาย", "8. โรงน้ำตาลวังขนาย", "9. ศาลาบางเสด็จ",
+          "10. วัดสระแก้ว", "11. วัดท่าสุทธาวาส", "12. วัดจุฬามณี",
+          "13. คลองบางกุ้ง", "14. บางแพ่ง", "15. วัดช้างใหญ่",
+          "16. หมู่บ้านกรุงศรี", "17. แยกภูเขาทอง", "18. ประตูชัย"
+        ]
+      },
+      {
+        id: "route-19",
+        type: "BUS",
+        code: "สาย 19 พฤกษา 11 (ธัญบุรี คลอง 3)",
+        area: "พฤกษา 11 (ธัญบุรี คลอง 3)",
+        image: "Route19.png",
+        stops: [
+          "1. ม. พฤกษา 11 , ซ.ต้นไทร", "2. ม. วรารักษ์", "3. ม.พฤกษา 9",
+          "4. ม. พฤกษา 12", "5. ม.ภัสสร 1 คลอง3", "6. ม. เอื้ออาทร",
+          "7. ม. เพชรอำไพ", "8. ม. พฤกษา 13", "9. พฤกษาD",
+          "10. พฤกษา B.", "11. ม. พฤกษา C", "12. ม.ชลิตา",
+          "13. พฤกษา 40", "14. ม.พฤกษา64", "15. ม. ราชพฤกษ์",
+          "16. หัวถนนคลอง 3", "17. ร.ร ดวงตะวัน", "18. ร้านเหล็กคลอง2",
+          "19. ม. พรทวีวัฒน์", "20. แยกตลาดไท", "21. สะพานลอยตลาดบางชัน"
+        ]
+      },
+      {
+        id: "van-1",
+        type: "VAN",
+        code: "รถตู้ ไชโย (นอก)",
+        area: "ไชโย (นอก)",
+        image: "Van1.png",
+        stops: [
+          "1. วิทยาลัยพละอ่างทอง", "2. วัดสระเกษ", "3. บ้านชะไว",
+          "4. วัดศรีมณฑป", "5. บ้านบางศาลา", "6. บ้านดอนงิ้ว",
+          "7. ป้ายเขตไชโย", "8. วัดตาลเจ็ดช่อ", "9. บ้านร่มไทร"
+        ]
+      },
+      {
+        id: "van-2",
+        type: "VAN",
+        code: "รถตู้ คลองตะเคียน",
+        area: "คลองตะเคียน",
+        image: "Van2.png",
+        stops: [
+          "1. วัดไก่เตี้ย", "2. มัสยิดตะเกี่ย", "3. มัสยิดซ่อฟ้า",
+          "4. โรงเรียนวันครู", "5. อู่ซุกรี่ , ซอยเยอรมัน", "6. มัสยิดกลางเขต 2",
+          "7. วัดบางกะจะ", "8. วัดขุนพรม (New)", "9. มัสยิดวัฒนา",
+          "10. วัดพุทโธสวรรค์", "11. อบต. ปากกราน", "12. วัดธรรมใหม่",
+          "13. ม. คลองตะเคียน", "14. วัดช้าง", "15. หอพักแคนนอนไฮเทค"
+        ]
+      },
+      {
+        id: "van-3",
+        type: "VAN",
+        code: "รถตู้ บางปะอิน (สายใน)",
+        area: "บางปะอิน (สายใน)",
+        image: "Van3.png",
+        stops: [
+          "1. ซอย 8", "2. ตลาดบางปะอิน", "3. บ้านกำแพง",
+          "4. สถานีรถไฟบางปะอิน", "5. บ้านโพธิ์", "6. บ้านพาสน์",
+          "7. สถานีรถไฟบ้านโพ", "8. ปั๊มบางจาก บ้านโพ", "9. ตลาดโก้งโค้ง",
+          "10. วัดทำเลไท"
+        ]
+      },
+      {
+        id: "van-4",
+        type: "VAN",
+        code: "รถตู้ สนามชัย",
+        area: "สนามชัย",
+        image: "Van4.png",
+        stops: [
+          "1. วัดสนามชัย", "2. อนามัยสนามชัย", "3. อู่ต่อเรือ",
+          "4. ตีนสะพานเกาะเกิด ร้านของเก่า", "5. ตีนสะพานเกาะเกิด ร้านค้า", "6. เกาะเกิด",
+          "7. บ้านพลับ", "8. บ้านพลับ/ปั๊มสูบน้ำ", "9. วัดบ้านแป้ง",
+          "10. วัดบ้านแป้ง/ปั๊มสูบน้ำ", "11. วัดกลางขุนแผน", "12. วัดยมซอย3",
+          "13. วัดตลาดเกรียบ/ปั๊มสูบน้ำ", "14. วัดตลาดเกรียบ", "15. วัดขวาง",
+          "16. โค้งวัดซี", "17. มัสยิดหัวเมฆ"
+        ]
+      }
+    ];
+
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const categoryRow = document.getElementById("categoryRow");
+    const quickNav = document.getElementById("quickNav");
+    const navPrev = document.getElementById("navPrev");
+    const navNext = document.getElementById("navNext");
+    const routesContainer = document.getElementById("routesContainer");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
+    const backToTop = document.getElementById("backToTop");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    const manualOpenState = {};
+    let activeCategory = "ALL";
+    let activeRouteId = "ALL";
+    let scrollTimer = null;
+    let isDraggingNav = false;
+    let navMoved = false;
+    let navStartX = 0;
+    let navStartScrollLeft = 0;
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const regex = new RegExp(`(${escapeRegExp(escapeHtml(query))})`, "gi");
+      return safe.replace(regex, "<mark>$1</mark>");
+    }
+
+    function updateNavArrows() {
+      const maxScroll = quickNav.scrollWidth - quickNav.clientWidth;
+      const hasOverflow = maxScroll > 4;
+      navPrev.style.display = hasOverflow ? "flex" : "none";
+      navNext.style.display = hasOverflow ? "flex" : "none";
+      navPrev.disabled = quickNav.scrollLeft <= 2;
+      navNext.disabled = quickNav.scrollLeft >= maxScroll - 2;
+    }
+
+    function getCategoryRoutes() {
+      if (activeCategory === "ALL") return routesData;
+      return routesData.filter(r => r.type === activeCategory);
+    }
+
+    function renderCategoryButtons() {
+      categoryRow.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === activeCategory);
+      });
+    }
+
+    function renderQuickNav() {
+      const list = getCategoryRoutes();
+      const buttons = [
+        `<button type="button" class="nav-btn ${activeRouteId === "ALL" ? "active" : ""}" data-id="ALL">ทั้งหมด</button>`,
+        ...list.map(r =>
+          `<button type="button" class="nav-btn ${r.type === "VAN" ? "van-nav" : ""} ${activeRouteId === r.id ? "active" : ""}" data-id="${r.id}">${r.code}</button>`
+        )
+      ];
+      quickNav.innerHTML = buttons.join("");
+
+      quickNav.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.id;
+          activeRouteId = targetId;
+          searchInput.value = "";
+          renderQuickNav();
+          renderRoutes(false);
+
+          if (targetId === "ALL") {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            const el = document.getElementById(targetId);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      const activeBtn = quickNav.querySelector(".nav-btn.active");
+      if (activeBtn) {
+        activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+      updateNavArrows();
+    }
+
+    function renderCardHtml(route, rawQuery, q, isFirstMatch) {
+      const stopHits = q ? route.stops.some(s => s.toLowerCase().includes(q)) : false;
+      const isOpen = stopHits || Boolean(manualOpenState[route.id]);
+      const isVan = route.type === "VAN";
+
+      const chipsHtml = route.stops.map(stop => {
+        const hit = Boolean(q) && stop.toLowerCase().includes(q);
+        return `<span class="stop-chip ${hit ? "hit" : ""}">${highlightText(stop, rawQuery)}</span>`;
+      }).join("");
+
+      return `
+        <article class="card ${isFirstMatch ? "matched-first" : ""}" id="${route.id}">
+          <div class="card-header">
+            <span class="type-pill ${isVan ? "van" : ""}">${isVan ? "รถตู้เสริม" : "รถบัส"}</span>
+            <span class="route-badge">${highlightText(route.code, rawQuery)}</span>
+            <h2 class="route-title">${highlightText(route.area, rawQuery)}</h2>
+            <span class="stop-meta">${route.stops.length} จุด</span>
+          </div>
+
+          <div class="img-wrap" data-img="${escapeHtml(route.image)}" data-title="${escapeHtml(`${route.code} - ${route.area}`)}">
+            <img src="${escapeHtml(route.image)}" alt="${escapeHtml(`${route.code} ${route.area}`)}">
+            <div class="img-caption">
+              <span>ตารางสายรถ</span>
+              <span>🔍 แตะเพื่อซูม</span>
+            </div>
+          </div>
+
+          <div class="stops-section">
+            <button type="button" class="toggle-stops-btn" data-toggle="${route.id}">
+              <span>${isOpen ? "ซ่อนรายชื่อจุดจอด" : "ดูรายชื่อจุดจอด"}</span>
+              <span>${isOpen ? "▲" : "▼"}</span>
+            </button>
+            <div class="stops-panel ${isOpen ? "open" : ""}">
+              <div class="stops-chips">${chipsHtml}</div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderRoutes(shouldScroll) {
+      const rawQuery = searchInput.value.trim();
+      const q = rawQuery.toLowerCase();
+
+      const matched = routesData.filter(route => {
+        if (activeCategory !== "ALL" && route.type !== activeCategory) return false;
+        if (activeRouteId !== "ALL" && route.id !== activeRouteId) return false;
+        if (!q) return true;
+        const typeLabel = route.type === "VAN" ? "รถตู้ รถตู้เสริม van" : "รถบัส bus";
+        const inHeader = `${route.code} ${route.area} ${typeLabel}`.toLowerCase().includes(q);
+        const inStops = route.stops.some(stop => stop.toLowerCase().includes(q));
+        return inHeader || inStops;
+      });
+
+      const busCount = matched.filter(r => r.type === "BUS").length;
+      const vanCount = matched.filter(r => r.type === "VAN").length;
+
+      if (q) {
+        resultCount.textContent = `พบ ${matched.length} สาย (รถบัส ${busCount} · รถตู้ ${vanCount})`;
+      } else if (activeCategory === "ALL" && activeRouteId === "ALL") {
+        resultCount.textContent = `แสดงทั้งหมด ${routesData.length} สาย (รถบัส 19 · รถตู้ 4)`;
+      } else {
+        resultCount.textContent = `แสดง ${matched.length} สาย`;
+      }
+
+      emptyState.style.display = matched.length === 0 ? "block" : "none";
+
+      let html = "";
+      if (activeCategory === "ALL" && activeRouteId === "ALL" && !q) {
+        const buses = matched.filter(r => r.type === "BUS");
+        const vans = matched.filter(r => r.type === "VAN");
+        html += `<div class="section-heading">🚌 รถบัสรับ-ส่งพนักงาน (${buses.length} สาย)</div>`;
+        html += buses.map(r => renderCardHtml(r, rawQuery, q, false)).join("");
+        html += `<div class="section-heading van-heading">🚐 รถตู้เสริม (${vans.length} สาย)</div>`;
+        html += vans.map(r => renderCardHtml(r, rawQuery, q, false)).join("");
+      } else {
+        html = matched.map((route, idx) => renderCardHtml(route, rawQuery, q, Boolean(q) && idx === 0)).join("");
+      }
+
+      routesContainer.innerHTML = html;
+
+      routesContainer.querySelectorAll(".img-wrap").forEach(wrap => {
+        wrap.addEventListener("click", () => {
+          lightboxImg.src = wrap.dataset.img;
+          lightboxTitle.textContent = wrap.dataset.title;
+          lightbox.classList.add("open");
+        });
+      });
+
+      routesContainer.querySelectorAll(".toggle-stops-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.toggle;
+          manualOpenState[id] = !manualOpenState[id];
+          renderRoutes(false);
+        });
+      });
+
+      if (shouldScroll && q && matched.length > 0) {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          const firstEl = document.getElementById(matched[0].id);
+          if (firstEl) firstEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 250);
+      }
+    }
+
+    categoryRow.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.cat;
+        activeRouteId = "ALL";
+        searchInput.value = "";
+        renderCategoryButtons();
+        renderQuickNav();
+        renderRoutes(false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    searchInput.addEventListener("input", () => {
+      activeRouteId = "ALL";
+      renderQuickNav();
+      renderRoutes(true);
+    });
+
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      activeCategory = "ALL";
+      activeRouteId = "ALL";
+      renderCategoryButtons();
+      renderQuickNav();
+      renderRoutes(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    navPrev.addEventListener("click", () => {
+      quickNav.scrollBy({ left: -220, behavior: "smooth" });
+    });
+
+    navNext.addEventListener("click", () => {
+      quickNav.scrollBy({ left: 220, behavior: "smooth" });
+    });
+
+    quickNav.addEventListener("scroll", updateNavArrows);
+    window.addEventListener("resize", updateNavArrows);
+
+    quickNav.addEventListener("mousedown", (e) => {
+      isDraggingNav = true;
+      navMoved = false;
+      navStartX = e.pageX - quickNav.offsetLeft;
+      navStartScrollLeft = quickNav.scrollLeft;
+      quickNav.classList.add("dragging");
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (!isDraggingNav) return;
+      isDraggingNav = false;
+      quickNav.classList.remove("dragging");
+      setTimeout(() => { navMoved = false; }, 0);
+    });
+
+    quickNav.addEventListener("mousemove", (e) => {
+      if (!isDraggingNav) return;
+      const x = e.pageX - quickNav.offsetLeft;
+      const walk = (x - navStartX) * 1.4;
+      if (Math.abs(walk) > 4) navMoved = true;
+      quickNav.scrollLeft = navStartScrollLeft - walk;
+    });
+
+    quickNav.addEventListener("click", (e) => {
+      if (navMoved) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+
+    lightboxClose.addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") lightbox.classList.remove("open");
+    });
+
+    window.addEventListener("scroll", () => {
+      backToTop.classList.toggle("show", window.scrollY > 360);
+    });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderCategoryButtons();
+    renderQuickNav();
+    renderRoutes(false);
+  </script>
+</body>
+</html>
